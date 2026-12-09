@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Drift – a wall that forgets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- LOGIN -->
+  <main id="login" class="screen active">
+    <form id="loginForm" class="card" autocomplete="off">
+      <h1 class="logo">Drift</h1>
+      <p class="tag">Say something. It shows up on every screen, then it's gone.</p>
+
+      <label class="field">
+        <span>Your name</span>
+        <input id="nameInput" maxlength="20" placeholder="e.g. Mira" required>
+      </label>
+
+      <label class="field">
+        <span>Room <small>(share the name with friends – it's the only key)</small></span>
+        <input id="roomInput" maxlength="24" placeholder="lobby" value="lobby">
+      </label>
+
+      <fieldset class="swatches">
+        <legend>Pick your glow</legend>
+        <label><input type="radio" name="color" value="#8b5cff" checked><b style="--sw:#8b5cff"></b></label>
+        <label><input type="radio" name="color" value="#22d3ee"><b style="--sw:#22d3ee"></b></label>
+        <label><input type="radio" name="color" value="#ff4fa3"><b style="--sw:#ff4fa3"></b></label>
+        <label><input type="radio" name="color" value="#ffb020"><b style="--sw:#ffb020"></b></label>
+        <label><input type="radio" name="color" value="#4ade80"><b style="--sw:#4ade80"></b></label>
+        <label><input type="radio" name="color" value="#ff5a4d"><b style="--sw:#ff5a4d"></b></label>
+      </fieldset>
+
+      <button class="btn" type="submit">Enter the wall</button>
+      <p class="fine">We remember you with a cookie for 30 days. No password, no account.</p>
+    </form>
+  </main>
+
+  <!-- WALL -->
+  <main id="wall" class="screen">
+    <div class="wall">
+      <header class="bar">
+        <div class="brand">Drift</div>
+        <div class="meta">
+          <span class="pill" id="roomPill">#lobby</span>
+          <span class="pill"><span class="dot" id="dot"></span><span id="statusText">connecting…</span></span>
+          <span class="pill" id="peerPill">1 here</span>
+          <button class="ghost" id="logout" type="button">Log out</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <section id="stream" aria-live="polite"></section>
+        <div class="hint">
+          <strong>The wall is empty.</strong>
+          <span>Type below. Open this page on another device to watch it land there.</span>
+        </div>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="msgInput" maxlength="140" placeholder="Say something…" aria-label="Message">
+        <select id="ttl" aria-label="Disappears after">
+          <option value="10">gone in 10s</option>
+          <option value="30" selected>gone in 30s</option>
+          <option value="60">gone in 1 min</option>
+          <option value="120">gone in 2 min</option>
+        </select>
+        <button class="send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
